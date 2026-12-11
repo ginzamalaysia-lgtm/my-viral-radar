@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh"><head>
+<html lang="zh">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="60">
 <script>
 /* 主题:light(默认)/ dark / system,存在 localStorage 'vr-theme',整个网站共用 */
 (function () {
@@ -25,24 +25,569 @@
   window.addEventListener('storage', function (e) { if (e.key === KEY) { pref = e.newValue || 'light'; changed(); } });
 })();
 </script>
-<title>爆款雷达 · 还在加载</title>
+<title>GINZA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{color-scheme:light;--bg:#f5f6fa;--text:#151b26;--muted:#586276;--faint:#8a93a4;--ring:#dfe3ea}
-  :root[data-theme="dark"]{color-scheme:dark;--bg:#0a0d13;--text:#e8e8ea;--muted:#9a9aa2;--faint:#6e6e78;--ring:#2a2f3a}
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-       background:var(--bg);color:var(--text);text-align:center;padding:24px;
-       font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-  .spin{width:34px;height:34px;margin:0 auto 26px;border:3px solid var(--ring);
-        border-top-color:#ff785a;border-radius:50%;animation:s 1s linear infinite}
-  @keyframes s{to{transform:rotate(360deg)}}
-  h1{font-size:23px;margin:0 0 14px;font-weight:600}
-  p{margin:8px 0;color:var(--muted);font-size:15px;line-height:1.75}
-  .hint{margin-top:30px;font-size:13.5px;color:var(--faint)}
-  @media(prefers-reduced-motion:reduce){.spin{animation:none}}
-</style></head><body><div>
-  <div class="spin"></div>
-  <h1>你的页面还在加载中,请稍等</h1>
-  <p>第一次大约需要 20-60 分钟。</p>
-  <p>这一页会自己刷新,你可以先去忙别的。</p>
-  <p class="hint">等很久都没变?回到安装 SOP 第 7 步,<br>到仓库的 Actions 看 Sync Content 有没有跑完。</p>
-</div></body></html>
+  :root {
+    color-scheme: light;
+    --bg: #f5f6fa; --card: #ffffff; --card-hi: #f2f4f8; --border: #e1e5ed; --border-hi: #c8d0dd;
+    --text: #151b26; --muted: #586276; --faint: #8a93a4; --accent: #2563eb; --green: #11905a;
+    --orange: #c2690b; --pink: #d6336c; --red: #d92d2d; --fire1: #ff8a3d; --fire2: #ff4d6d; --hot: #e0561f;
+    --header-bg: rgba(245,246,250,.88); --inset: #f5f6fa; --embed: #eceff5;
+    --shim-a: #eceff5; --shim-b: #f8f9fc; --scroll: #c8d0dd; --scroll-hi: #a9b3c3; --ghost: #b3bccb;
+    --cnt-bg: rgba(21,27,38,.06); --shadow: rgba(30,40,60,.13); --overlay: rgba(245,246,250,.92);
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0a0d13; --card: #11151d; --card-hi: #151a24; --border: #1d2430; --border-hi: #2c3546;
+    --text: #e8ecf3; --muted: #8a94a6; --faint: #5b6577; --accent: #5ea1ff; --green: #3fd68f;
+    --orange: #f0a33f; --pink: #ff6b9d; --red: #ff5c5c; --fire1: #ff8a3d; --fire2: #ff4d6d; --hot: #ff7a4d;
+    --header-bg: rgba(10,13,19,.86); --inset: #0c0f16; --embed: #080b10;
+    --shim-a: #0b0e15; --shim-b: #121826; --scroll: #232c3b; --scroll-hi: #2c3546; --ghost: #2c3546;
+    --cnt-bg: rgba(255,255,255,.06); --shadow: rgba(0,0,0,.45); --overlay: rgba(6,8,12,.88);
+  }
+  :root {
+    --font: 'Inter', -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --disp: 'Space Grotesk', 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scrollbar-color: var(--scroll) var(--bg); }
+  body { background: var(--bg); color: var(--text); font-family: var(--font);
+    -webkit-font-smoothing: antialiased; }
+  ::selection { background: rgba(94,161,255,.3); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--scroll-hi); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+  .ic { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round; fill: none; flex: none; }
+
+  header { position: sticky; top: 0; z-index: 50; background: var(--header-bg);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border); padding: 13px 20px 12px; }
+  .hrow { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; max-width: 1440px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+  .mark { width: 31px; height: 31px; border-radius: 9px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--fire1), var(--fire2));
+    box-shadow: 0 4px 16px rgba(255,92,80,.35); }
+  .mark .ic { width: 17px; height: 17px; color: #fff; }
+  h1 { font-family: var(--disp); font-size: 16.5px; font-weight: 700; letter-spacing: .2px; white-space: nowrap; line-height: 1.15; }
+  h1 small { display: block; color: var(--faint); font-family: var(--font); font-weight: 400;
+    font-size: 10.5px; letter-spacing: 0; }
+
+  .search { position: relative; }
+  .search > .ic { position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+    color: var(--faint); width: 13.5px; pointer-events: none; }
+  input#fSearch { background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 12px 8px 32px; font-size: 13px; font-family: var(--font);
+    width: 200px; transition: border-color .18s, background .18s; }
+  input#fSearch:hover { border-color: var(--border-hi); }
+  input#fSearch:focus { border-color: var(--accent); outline: none; }
+  input#fSearch::placeholder { color: var(--faint); }
+
+  select, .btn { background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 11px; font-size: 13px; font-family: var(--font);
+    cursor: pointer; transition: border-color .18s, background .18s, color .18s;
+    display: inline-flex; align-items: center; gap: 6px; }
+  select:hover, .btn:hover { border-color: var(--border-hi); background: var(--card-hi); }
+  .btn:active { transform: scale(.97); }
+  .btn.on { border-color: var(--accent); color: var(--accent); background: rgba(94,161,255,.08); }
+
+  .tabs { display: flex; gap: 7px; flex-wrap: wrap; max-width: 1440px; margin: 12px auto 0; }
+  .trow { display: flex; align-items: flex-start; gap: 10px; max-width: 1440px; margin: 12px auto 0; }
+  .trow .tabs { flex: 1; margin: 0; }
+  .tab { display: inline-flex; align-items: center; gap: 7px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 999px; padding: 6.5px 14px;
+    font-size: 13px; color: var(--muted); cursor: pointer; user-select: none;
+    transition: border-color .18s, background .18s, color .18s, transform .18s; }
+  .tab:hover { border-color: var(--border-hi); color: var(--text); }
+  .tab .cnt { font-family: var(--disp); font-weight: 600; font-size: 11px;
+    background: var(--cnt-bg); padding: 1.5px 7.5px; border-radius: 99px;
+    font-variant-numeric: tabular-nums; }
+  .tab.on { color: var(--text);
+    background: linear-gradient(135deg, rgba(255,138,61,.15), rgba(255,77,109,.15));
+    border-color: rgba(255,120,90,.45); }
+  .tab.on .cnt { background: rgba(255,120,90,.25); }
+  body.dragging .tab.droppable { border-style: dashed; border-color: var(--accent); }
+  .tab.over { background: rgba(94,161,255,.22); color: var(--text); transform: scale(1.07); }
+
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; max-width: 1440px; margin: 9px auto 0; align-items: center; }
+  .chips .lbl { font-size: 12px; color: var(--faint); margin-right: 2px; }
+  .chip2 { display: inline-flex; align-items: center; gap: 5.5px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 999px; padding: 4.5px 12px;
+    font-size: 12px; color: var(--muted); cursor: pointer; user-select: none;
+    transition: border-color .18s, color .18s, background .18s;
+    font-variant-numeric: tabular-nums; }
+  .chip2 .ic { width: 12.5px; height: 12.5px; }
+  .chip2:hover { border-color: var(--border-hi); color: var(--text); }
+  .chip2.on { border-color: rgba(240,163,63,.6); color: var(--orange); background: rgba(240,163,63,.08); }
+
+  main { max-width: 1440px; margin: 22px auto; padding: 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 18px; }
+
+  .card { position: relative; background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .22s cubic-bezier(.2,.7,.3,1), border-color .22s, box-shadow .22s;
+    animation: fadeUp .45s cubic-bezier(.2,.7,.3,1) both; }
+  .card:hover { transform: translateY(-3px); border-color: var(--border-hi);
+    box-shadow: 0 12px 32px var(--shadow); }
+  .card.outlier::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--fire1), var(--fire2)); z-index: 2; }
+  .card[draggable] { cursor: grab; }
+  .card.lifting { opacity: .45; }
+  .card.saved { border-color: var(--green); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .embed { position: relative; width: 100%; aspect-ratio: 4/5; background: var(--embed); }
+  .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .embed .ph { position: absolute; inset: 0; display: grid; place-items: center;
+    background: linear-gradient(110deg, var(--shim-a) 8%, var(--shim-b) 18%, var(--shim-a) 33%);
+    background-size: 200% 100%; animation: shimmer 1.5s linear infinite; }
+  .embed .ph .ic { width: 30px; height: 30px; color: var(--ghost); stroke-width: 1.6; }
+  @keyframes shimmer { to { background-position-x: -200%; } }
+
+  .meta { padding: 13px 15px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .row1 { display: flex; align-items: center; gap: 7px; font-size: 13px; flex-wrap: wrap; }
+  .handle { color: var(--ghost); cursor: grab; display: inline-flex; }
+  .handle .ic { width: 13px; height: 13px; }
+  .who { font-weight: 600; color: var(--accent); text-decoration: none; }
+  .who:hover { text-decoration: underline; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 500;
+    padding: 2.5px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+  .badge .ic { width: 10.5px; height: 10.5px; }
+  .badge.bnew { color: var(--pink); border-color: rgba(255,107,157,.45); background: rgba(255,107,157,.07); }
+  .badge.bhorse { color: var(--orange); border-color: rgba(240,163,63,.45); background: rgba(240,163,63,.07); }
+  .badge.bbait { color: var(--accent); border-color: rgba(94,161,255,.4); background: rgba(94,161,255,.07); }
+  .date { margin-left: auto; color: var(--faint); font-size: 11px; font-variant-numeric: tabular-nums; }
+
+  .nums { display: flex; gap: 6px; flex-wrap: wrap; }
+  .num { display: inline-flex; align-items: center; gap: 5px; background: var(--inset);
+    border: 1px solid var(--border); border-radius: 9px; padding: 5px 9px;
+    font-size: 11px; color: var(--muted); }
+  .num .ic { width: 11.5px; height: 11.5px; }
+  .num b { font-family: var(--disp); color: var(--text); font-size: 12.5px; font-weight: 600;
+    font-variant-numeric: tabular-nums; }
+  .num.hot { border-color: rgba(255,122,77,.35); }
+  .num.hot .ic, .num.hot b { color: var(--hot); }
+  .num.x { border-color: rgba(240,163,63,.35); }
+  .num.x .ic, .num.x b { color: var(--orange); }
+  .num.er .ic, .num.er b { color: var(--green); }
+
+  .cap { color: var(--muted); font-size: 12.5px; line-height: 1.55; display: -webkit-box;
+    -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+  .cap.open { -webkit-line-clamp: unset; }
+  .cap b { color: var(--text); font-weight: 600; }
+  .ai { border-left: 2px solid var(--orange); background: rgba(240,163,63,.06);
+    padding: 8px 11px; border-radius: 0 10px 10px 0; font-size: 12px; line-height: 1.65;
+    color: var(--muted); }
+  .ai b { color: var(--orange); font-weight: 600; }
+  .mine { border-left: 2px solid var(--green); background: rgba(63,214,143,.06);
+    padding: 8px 11px; border-radius: 0 10px 10px 0; font-size: 12px; line-height: 1.65;
+    color: var(--muted); cursor: pointer; display: -webkit-box; -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
+  .mine.open { -webkit-line-clamp: unset; }
+  .mine b { color: var(--green); font-weight: 600; }
+
+  .srow { display: flex; align-items: center; gap: 7px; }
+  .srow label { font-size: 12px; color: var(--faint); }
+  .status { flex: 1; padding: 6px 9px; font-size: 12.5px; }
+  .status.s未处理 { color: var(--muted); }
+  .status.s拍摄中 { color: var(--orange); border-color: rgba(240,163,63,.5); }
+  .status.s已处理 { color: var(--green); border-color: rgba(63,214,143,.5); }
+  .status.s跳过 { color: var(--red); border-color: rgba(255,92,92,.5); }
+  .abtn { display: inline-flex; align-items: center; gap: 5px; background: var(--inset);
+    color: var(--muted); border: 1px solid var(--border); border-radius: 9px;
+    padding: 6px 10px; font-size: 11.5px; font-family: var(--font); cursor: pointer;
+    text-decoration: none; transition: color .18s, border-color .18s, transform .1s; }
+  .abtn .ic { width: 12px; height: 12px; }
+  .abtn:hover { color: var(--accent); border-color: rgba(94,161,255,.5); }
+  .abtn:active { transform: scale(.95); }
+
+  .more { text-align: center; margin: 28px 0 44px; }
+  .more button { background: var(--card); color: var(--accent); border: 1px solid var(--border);
+    border-radius: 12px; padding: 11px 30px; font-size: 14px; font-family: var(--font);
+    cursor: pointer; transition: border-color .18s, background .18s; }
+  .more button:hover { border-color: var(--border-hi); background: var(--card-hi); }
+
+  .empty { color: var(--faint); text-align: center; padding: 70px 0; display: flex;
+    flex-direction: column; align-items: center; gap: 12px; font-size: 14px; }
+  .empty .ic { width: 34px; height: 34px; stroke-width: 1.5; color: var(--ghost); }
+
+  footer { color: var(--faint); font-size: 11px; text-align: center; padding: 22px; }
+
+  #toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(8px);
+    background: var(--card-hi); border: 1px solid var(--border-hi); border-radius: 11px;
+    padding: 11px 20px; font-size: 13px; display: none; z-index: 99; opacity: 0;
+    box-shadow: 0 12px 32px var(--shadow); transition: opacity .2s, transform .2s; }
+  #toast.show { display: block; opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .theme { display: inline-flex; gap: 2px; padding: 3px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 10px; }
+  .theme button { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 28px;
+    border: 0; border-radius: 7px; background: transparent; color: var(--faint); cursor: pointer;
+    transition: color .18s, background .18s; }
+  .theme button:hover { color: var(--text); }
+  .theme button[aria-pressed="true"] { background: var(--card-hi); color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--border-hi); }
+  .theme .ic { width: 15px; height: 15px; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></symbol>
+  <symbol id="i-magnet" viewBox="0 0 24 24"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m10 8 6 4-6 4Z"/><rect x="2" y="4" width="20" height="16" rx="3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></symbol>
+  <symbol id="i-pct" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+</svg>
+<header>
+  <div class="hrow">
+    <div class="brand">
+      <div class="mark"><svg class="ic"><use href="#i-flame"/></svg></div>
+      <h1>GINZA<small id="updated"></small></h1>
+    </div>
+    <div class="search"><svg class="ic"><use href="#i-search"/></svg>
+      <input id="fSearch" placeholder="搜文案 / hashtag / 账号"></div>
+    <select id="fTracker"><option value="">全部 Tracker</option></select>
+    <select id="fComp"><option value="">全部 Competitor</option></select>
+    <select id="fSort">
+      <option value="x">按 爆款倍数 (vs 自家平均)</option>
+      <option value="score">按 Viral Score</option>
+      <option value="er">按 Engagement Rate</option>
+      <option value="comments">按 Comments</option>
+      <option value="likes">按 Likes</option>
+      <option value="date">按 最新日期</option>
+    </select>
+    <button class="btn" id="fVideo"><svg class="ic"><use href="#i-video"/></svg>只看视频</button>
+
+    <a class="btn" href="team.html" target="_top" title="工作台"><svg class="ic"><use href="#i-users"/></svg>工作台</a>
+  </div>
+  <div class="trow"><div class="tabs" id="tabs"></div>
+    <div class="theme" role="group" aria-label="主题">
+      <button type="button" data-t="light" title="浅色" aria-label="浅色"><svg class="ic"><use href="#i-sun"/></svg></button>
+      <button type="button" data-t="dark" title="深色" aria-label="深色"><svg class="ic"><use href="#i-moon"/></svg></button>
+      <button type="button" data-t="system" title="跟随系统" aria-label="跟随系统"><svg class="ic"><use href="#i-monitor"/></svg></button>
+    </div>
+  </div>
+  <div class="chips" id="presets"></div>
+  <div class="chips" id="trends"></div>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none"><svg class="ic"><use href="#i-search"/></svg>没有符合条件的帖子</div>
+  <div class="more" id="moreWrap" style="display:none"><button id="moreBtn">载入更多</button></div>
+</main>
+<footer>数据来源 Supabase · 每周自动更新 · 状态更改即时同步全团队 · 视频由 Instagram 官方 embed 播放</footer>
+<div id="toast"></div>
+<script id="data" type="application/json">[{"id": "Df7DDvBgusm", "tracker": "GINZA 竞对", "competitor": "grumpybagels", "caption": "It’s official a Grumpy Christmas!!🐻🎄❤️\n\nThis Christmas, we turned our Imbi outlet into a Christmas cottage and our Sentul outlet into a Christmas general store. Every year, we want to create something different for you to look forward to, somewhere to share a bagel, spend time together and make a few Christmas memories.\n\nWe also created little vintage-inspired gifts for you to share with your loved ones or bring home for yourself. So much love went into every detail, and we hope you’ll feel it when you visit. Thank you for letting Grumpy be part of your Christmas.", "transcript": "", "brk": "Hook类型: 节日氛围/空间体验\n结构: 节日限定装饰展示 → 独家复古礼品呈现 → 情感共鸣与邀请\n为什么火: 用极致的节日美陈和沉浸式体验创造打卡冲动，把贝果店变成情感连接的节日记忆点。\n改编角度: 槟城店也可以结合节庆或周末推出“酸种贝果养生礼盒”，主打买一盒6个送长辈或闺蜜，打造暖心健康伴手礼。", "my": "很多人减肥失败\n\n不是不努力\n\n是每天早餐选错\n\n🥐 高糖加高油\n更容易饿\n\n🥯 简单配方\n更稳定\n\n👉 不是你吃太多\n是你吃错\n\n早上起来\n常常没空准备早餐\n\n孩子们要上学\n自己要赶着去上班\n\n结果只能随便买个甜面包\n或者高糖的高油牛角包\n\n吃完没多久\n肚子又开始饿\n\n其实\n不用花时间大清早开火\n\n只要把冰箱打开\n拿出一个养身贝果\n\n洒一点水\n放进烤箱回烤一下\n\n香味飘出来\n热腾腾的贝果\n外软内弹\n\n而且\n我们的贝果低糖低油低卡\n\n用的是天然蔬菜水果粉\n\n高饱腹感\n一整天精神稳定\n\n有很多口味可以选\nWild Blueberry\nPandan Coconut\nCinnamon Apple\nDark Chocolate\nCoffee Pecan\nOriginal\nWholemeal Walnut\nMatcha Adzuki Mochi\nSweet Potato Mochi\nBlack Sesame Mochi\n还有新口味\nSourdough 酸种养身贝果\n五红配方\n红莲子红佝几红豆红枣桂圆\n\n上班族40岁左右\n工作真的很忙\n\n以前\n没空吃早餐\n午餐也随便解决\n\n孩子们想吃健康的\n也不知道去哪里找\n\n现在\n买一盒6个RM36的养身贝果\n收在家里冷冻\n\n需要的时候\n洒水回烤\n早午餐马上搞定\n\n留言告诉我们\n您，每天早餐都吃什么\nA. 甜面包 Sweet Bun\nB. 牛角包 Croissant\nC. 贝果 Bagel\nD. 不固定 Depends", "tags": "", "bait": false, "type": "Video", "likes": 7963, "comments": 53, "er": 5.23, "followers": 153203, "date": "2026-11-19", "url": "https://www.instagram.com/p/Df7DDvBgusm/", "video": true, "ratio": 0, "score": 5.3, "status": "未处理", "x": 2.2}, {"id": "DgsAeljg9WU", "tracker": "GINZA 竞对", "competitor": "grumpybagels", "caption": "A little tour of our Grumpy Christmas! 🎄🐻❤️\n\nWe’ve prepared so many little cute merch for this gifting season! Come visit us at Imbi or Sentul and have a look at our Christmas collection!\n\nAnd for those who can’t drop by, we’ve got everything on our website too! Link in bio. 💌\n\n#grumpybagels #grumpychristmas", "transcript": "Hai, selamat datang ke Christmas Grand Prix. Jika anda pertama kali di sini, mari saya bawa anda ke sini. Kita sudah membuat kutub Christmas Decor. Jadi anda dapat melihat kutub Christmas Cik di sini apabila anda masuk. Untuk alat ini, kami menerima ke dalam kutub Christmas Generous Store. Jadi anda akan melihat banyak kutub kerja di sini. Sama-sama, kami membuat paket bagi perang yang berbeza. Seperti yang anda lihat, kami ada jam dan buta pina. Kerana Christmas adalah tahun kegemaran. Kami juga membuat kutub kutub Grand Prix Express Kukuhi. Di dalam kutub kukuh, ada coklat Grand Prix dan warnanya. Untuk setiap kutub, Wai Thiao Leng dan Development akan menerima. Ketika anda membuat kutub ke dalam kutub, anda akan menerima kutub dan membuat kutub. Jika anda masuk ke kutub ini, ada perang yang berbeza yang kami ingin untuk kemasan ini. Ini adalah kutub yang sangat cantik yang saya suka sangat. Jadi anda dapat menarik bagi dan menerima ke dalam kutub. Kami ingin membuat kutub yang terkenal untuk kemasan ini. Di bagian ini, ada kutub yang lebih baik. Untuk yang anda suka dengan jenali, kami memberi ketuaan yang berbeza di sini. Jadi anda dapat menerima ke dalam jenali. Kami juga ada dua bagi yang sangat cantik dan bonus adalah ia berbeza. Jadi anda dapat menarik bagi. Dan tada! Anda akan dapat bagi lain dengan berbeza yang berbeza. Untuk penerima kutub, kami juga keluar dengan 3 kutub yang berbeza yang berbeza. Yang berbual adalah kutub yang sangat berbeza. Ia telah dikenal oleh kutub. Jadi jika anda suka sesuatu yang lebih berbeza, anda dapat pergi untuk yang merah. Jika anda suka sesuatu yang lebih berbeza, anda dapat pergi untuk yang berbeza. Untuk bagi kutub, kami juga membuat kemasan kemasan yang terkenal untuk kemasan ini. Di mana anda dapat membawa ke dalam kutub. Ada 4 bagi di dalam dan 2 kutub. Anda dapat memilih bagi yang anda suka. Dan setiap kutub berada dengan kutub. Ketuaan yang berbeza dan kutub. Terakhir, saya mengenai kutub yang berbeza adalah kutub yang berbeza. Yang berbeza berbeza yang berbeza yang berbeza. Ini adalah kutub yang saya menangis. Yang lain adalah kutub yang berbeza.", "brk": "Hook类型: 空间体验/视觉导览\n结构: 节日限定装饰展示 → 亮点特色产品逐一介绍 → 呼吁到店或线上选购\n为什么火: 沉浸式的节日氛围布置与丰富可爱的限定周边展示，激发了受众的节日仪式感与送礼需求。\n改编角度: 针对槟城上班族，拍一条“冷冻库大公开：11种口味养身贝果任意挑”的1分钟导览，主打囤货省时与低卡健康。", "my": "很多人减肥失败\n不是因为你吃得太多\n而是因为你每天早上选错了早餐\n以为要吃得少或者天天挨饿才能瘦下来\n其实不是这样的\n真正的原因是没有选对负担小又管饱的食物\n今天带大家来看看我们店里的养身贝果\n先来看看第一款 Wild Blueberry\n里面有满满的蓝莓果香\n吃起来酸甜清爽\n贝果面团是没蛋没奶的\n不用担心有太多的负担\n接着是 Matcha Adzuki Mochi\n这是店里的 best seller\n里面有软糯的麻薯和红豆\n搭配起来口感非常丰富\n抹茶控千万不要错过这款\n最后来看看我们的新口味 Sourdough 酸种五红贝果\n里面有红莲子和红豆还有红枣\n还有桂圆龙眼和红枸杞\n用的是酸种发酵\n吃完之后肚子不容易胀气\n以前很多上班族早上赶时间\n随便买个高糖高油的甜面包\n结果不到中午就觉得肚子饿\n现在把早餐换成我们的养身贝果\n低糖低油低卡而且高饱腹感\n放在冷冻库收着很方便\n需要的时候洒水回烤就可以吃\n一盒六个只要 RM36\n您可以自己挑选喜欢的口味\n想要带一盒回家的话\n现在就私信给我们下单吧", "tags": "grumpybagels, grumpychristmas", "bait": false, "type": "Video", "likes": 6570, "comments": 37, "er": 4.31, "followers": 153203, "date": "2026-12-08", "url": "https://www.instagram.com/p/DgsAeljg9WU/", "video": true, "ratio": 0, "score": 4.36, "status": "未处理", "x": 1.8}, {"id": "Dfr2C0cPU2G", "tracker": "GINZA 竞对", "competitor": "kiddo_bagel", "caption": "Austin我们来了！\n\nKiddo Bagel 第二分店这个周六（试营业），你们会来找我们玩吗？🩷\n\n📍No 1 , Jalan Austin Height 7/5, Taman Mount Austin, 81100 Johor Bahru, Johor\n🧡9am to 8pm\n\n#KiddoBagel #Bagel #贝果 #MountAustin", "transcript": "我們KIDO BEGGER在冒Ostin南洋街的這家分行明天14號星期六就會開始試營運了然後暫定的營業時間會是早上的9點鐘到晚上8點鐘限制背果還有冷凍背果都有明天就可以來阿嬤Ostin這邊找我們囉", "brk": "Hook类型: 门店开业/新店地理位置直击\n结构: 宣布新店开业 → 预告试营业时间与地址 → 预告现场现烤与冷冻贝果供应\n为什么火: 用明确的地理位置和开业福利直接筛选本地精准客户，引发周边居民打卡意愿。\n改编角度: 槟城店可拍一条“槟城的朋友看过来，Ginza Pastry Cafe 镇店低卡酸种贝果随时买得到”的探店短片。", "my": "很多人减肥失败，不是不努力，是每天早餐选错。\n\n🥐 高糖加高油，更容易饿。\n🥯 简单配方，更稳定。\n\n👉 不是你吃太多，是你吃错。\n\n很多人以为，要吃得健康，只能天天吃没味道的水煮餐，或者花很多时间在厨房准备复杂的早餐。\n\n其实不是。\n\n早上时间本来就很宝贵，上班族根本没空慢慢准备，还要照顾孩子们。\n\n1️⃣ 低糖低油低卡。\n我们的养身贝果，用的是天然蔬菜水果粉，热量低，吃起来没有负担。\n面团没蛋没奶，除了咖啡口味和Pandan coconut有butter和奶的成分，其他口味都适合。\n早上来不及吃早餐，拿出来洒水回烤，几分钟就能搞定。\n\n2️⃣ 高饱腹感。\n酸种贝果和普通面包不一样，口感不会太硬，吃完肚子也不会胀气。\n一整天的工作下来，肚子不容易饿，下午也不会一直想找零食。\n\n3️⃣ 11个口味自己选。\nWild Blueberry、Pandan Coconut、Cinnamon Apple、Dark Chocolate、Coffee Pecan、Original、Wholemeal Walnut、Matcha Adzuki Mochi、Sweet Potato Mochi、Black Sesame Mochi，还有新口味Sourdough酸种养身贝果五红。\n一盒6个，只要RM36。\n\n以前每天早上都要赶时间出门，随便买个甜面包或者牛角包应付，结果不到中午就饿得头晕眼花。\n\n现在冰箱里备着养身贝果，早上起来洒水回烤，简单又方便，早午餐轻松解决。\n\n私信我们，把想吃的养身贝果带回家。\n\n您，每天早餐都吃什么？", "tags": "KiddoBagel, Bagel, 贝果, MountAustin", "bait": false, "type": "Video", "likes": 549, "comments": 1, "er": 4.05, "followers": 13570, "date": "2026-11-13", "url": "https://www.instagram.com/p/Dfr2C0cPU2G/", "video": true, "ratio": 0, "score": 4.07, "status": "未处理", "x": 3.6}, {"id": "Dey7C6IAwOs", "tracker": "GINZA 竞对", "competitor": "grumpybagels", "caption": "One question we get a lot is, “Do you guys serve anything besides bagels?”🥯 \n\nAnd the answer is, of course we do！\n\nAs much as we love making bagels, we’ve always wanted Grumpy Bagels to be a place where you can enjoy a little more than that. Sometimes you’re craving a bagel, and other times, you just want something warm, hearty, and comforting.\n\nThat’s where our Tuscan Chicken comes in! Tender chicken thigh in a rich, creamy sauce, made for those days when you’re in the mood for a proper meal.\n\nThere’s plenty more coming out of our kitchen than just bagels!🐻\n\nPS: only available in Sentul outlet.", "transcript": "Oh, you can take the high road or you can take the low road Go the way the wind is going Take the main road, the side road, the cross road, the railroad As long as you keep going Now, if you ever get mad with a very young lad You better do what I tell you Don't you rave, don't you shout, don't you even stop to pout Here is a very simple sample Now, the pipe is destroyed with a boy in the park We found a bench in a spot that was dark", "brk": "Hook类型: 好奇悬念 / 常见误区解答\n结构: 抛出常见疑问 → 给出意料之外的肯定回答 → 顺势引出主推热销品\n为什么火: 打破粉丝对单一产品的固有认知，用副品丰富品牌生活方式，提升客单价。\n改编角度: 拍摄槟城店日常，解答“你们除了养身贝果还有什么”，顺势展示RM78生日蛋糕或满月礼盒。", "my": "很多人减肥失败\n不是不努力\n是每天早餐选错\n\n早上总觉得要吃很多\n才会满足\n\n很多人以为\n减肥就要天天吃水煮菜\n或者饿肚子\n\n其实不是你吃太多\n是你吃错\n早上选对贝果\n肚子才不会一直饿\n\n我们店里的养身贝果\n有十一个口味可以选\n像 Wild Blueberry 还有 Matcha Adzuki Mochi\n低糖低油低卡\n肚子饿的时候吃一个\n高饱腹感又方便\n\n用天然蔬菜水果粉做的\n贝果面团没蛋没奶\n咖啡口味和 Pandan Coconut 就有 butter 和奶的成分\n其他口味都适合\n吃完也不会像外面那样胀气\n\n买回去放冷冻保存\n早上起来洒水回烤\n马上就能当早午餐吃\n简单又省时间\n\n以前上班很忙\n常常没空吃早餐\n午餐也随便解决\n肚子容易饿又伤胃\n\n现在每天早上\n花一点时间回烤养身贝果\n方便又健康\n带去办公室吃也很适合\n\n私信我们\n看看今天想选什么口味\n一盒六个 RM36\n把喜欢的带回家试看看", "tags": "", "bait": false, "type": "Video", "likes": 4316, "comments": 37, "er": 2.84, "followers": 153203, "date": "2026-10-22", "url": "https://www.instagram.com/p/Dey7C6IAwOs/", "video": true, "ratio": 0, "score": 2.89, "status": "未处理", "x": 1.2}, {"id": "De6cWNgxLCZ", "tracker": "GINZA 竞对", "competitor": "36degreebakehouse", "caption": "Remember we mentioned a new store? \nWell, here’s where we’re heading next!✨\n\n📍 Aeon Midtown Mall\n\nA new neighbourhood, a new little corner for 36 Degree. 🥯\nWe’re getting closer, and we can’t wait to see you around! 🤎\nStay tuned for more little updates along the way.\n\n📍TRX SEIBU KL\n📍Website link in bio\n📍Central Kicthen Taman Salak South\n📍Night Markets SS2 / Connaught /Setia Alam/ \nEco Santuary", "transcript": "Hello 我是秦鵝Hello 我是Mina這裡就是我們的新店啦耶 開心喔這個Aero 做我們的咖啡店是因為我們覺得雖然它是很小但是它外面的concept 我們很喜歡它也是可以做一系列Aero給人家去做而且末樓去配 很多Choco喝下咖啡去 去一下我的台銀公司我覺得來者其中一個點是這個大的Ruby Chou 我們很喜歡很喜歡 還有陽光星而且這個位置待比較久以前所以其實待不同的角度看下去會有不一樣的感受", "brk": "Hook类型: 空间/新店展示悬念\n结构: 宣布新店地址 → 实景细节展示 → 预告开业期待\n为什么火: 满足受众对新店开业的好奇心，视觉与实景的真实感拉近距离\n改编角度: 拍摄Ginza Pastry Cafe槟城店或招牌贝果冷冻库，突出“酸种低糖贝果”备货日常，带出轻松温馨的买手视角。", "my": "很多人减肥失败\n不是不努力\n是每天早餐选错\n\n🥐 高糖加高油\n更容易饿\n简单配方\n更稳定\n\n👉 不是你吃太多\n是你吃错\n\n我们的养身贝果\n共有11个口味\n\n🫐 Wild Blueberry\n☘️ Pandan Coconut\n🍎 Cinnamon Apple\n🍫 Dark Chocolate\n☕️ Coffee Pecan\n🥯 Original\n🌾 Wholemeal Walnut\n🫘 Matcha Adzuki Mochi\n🍠 Sweet Potato Mochi\n🖤 Black Sesame Mochi\n\nNew Sourdough Bagel\n🫘 Red Date Longan 五红\n红莲子\n红豆\n红枣\n桂圆龙眼\n红佝几\n\n1️⃣ 低糖低油低卡\n2️⃣ 天然蔬菜水果粉\n3️⃣ 高饱腹感\n4️⃣ 新口味\nSourdough 酸种养身贝果\n\n上班族工作忙碌\n有时没空吃早餐\n午餐也没空准备\n也不知道要吃什么\n\n以前每天随便买甜面包\n吃完很快就饿\n肚子还觉得胀气\n\n现在买来收冷冻\n需要时洒水回烤\n简单又方便\n\n一盒6个 RM36\n您可以自己选口味\n\n私信我们\n看看今天想吃什么口味的贝果", "tags": "", "bait": false, "type": "Video", "likes": 571, "comments": 19, "er": 2.41, "followers": 24515, "date": "2026-10-25", "url": "https://www.instagram.com/p/De6cWNgxLCZ/", "video": true, "ratio": 0, "score": 2.56, "status": "未处理", "x": 2.4}, {"id": "Deg4Oz1AfqC", "tracker": "GINZA 竞对", "competitor": "grumpybagels", "caption": "For when you want your cream cheese with a little kick.🌶️\n\nWe love a good classic cream cheese, but sometimes we find ourselves craving something with a little more heat.\n\nThat’s where our Jalapeños Cream Cheese comes in! Creamy, savoury, with just the right amount of spice to keep things interesting. We bake our jalapeños first to bring out their natural sweetness and mellow out the heat, before folding them into our cream cheese.\n\nWe especially love it generously spread over a warm, toasted bagel. Because sometimes, a little spice is all you need to make your morning a little more exciting.🐻", "transcript": "You shake my nerves and you rattle my brain Too much love drives a man insane You broke my will but what a thrill When I'm in this race just pray for the fight I'll let you love all I've bought is this money You came along with me with my money I've changed my mind this world is mine", "brk": "Hook类型: 痛点直击与风味创新\n结构: 展示辣味抹酱 → 解释烘烤工序 → 推荐搭配热贝果\n为什么火: 用独特的辛辣风味打破贝果早餐的单调感，精准吸引重口味爱好者\n改编角度: 针对槟城上班族早晨没空准备早餐的痛点，主打酸种低糖贝果搭配独家健康抹酱，强调回烤后外脆内软的高饱腹感。", "my": "很多人减肥失败\n\n不是不努力\n\n是每天早餐选错\n\n🥐 高糖加高油\n\n更容易饿\n\n简单配方\n\n更稳定\n\n👉 不是你吃太多\n\n是你吃错\n\n早上起来\n\n很多人以为要吃很饱\n\n或者干脆不吃\n\n其实不需要那么麻烦\n\n贝果面团\n\n没蛋没奶\n\n咖啡口味和\n\nPandan coconut 口味\n\n就有 butter 和奶的成分\n\n其他口味都适合\n\n1\n\n低糖低油低卡\n\n天然蔬菜水果粉\n\n高饱腹感\n\n新口味\n\nSourdough 酸种养身贝果\n\n红莲子\n\n红佝几\n\n红豆\n\n红枣\n\n桂圆\n\n一盒 6 个 RM36\n\n2\n\n上班族\n\n40 岁左右\n\n工作很忙\n\n有时没空吃早餐\n\n也没空准备早餐给孩子们\n\n买来收冷冻\n\n需要时洒水回烤\n\n当早午餐\n\n高饱腹感又方便\n\n3\n\n酸种贝果\n\n用天然蔬菜粉做的\n\n口感不会太硬\n\n吃了比较健康\n\n肚子也不会那么胀气\n\n以前\n\n赶时间出门\n\n随便在外面买甜面包或者牛角包\n\n高糖加高油\n\n吃完没多久\n\n肚子又开始饿\n\n还会觉得胀气\n\n现在\n\n家里备着养身贝果\n\n放进冰箱冷冻\n\n早上拿出来洒水回烤\n\n热腾腾出炉\n\n简单方便\n\n肚子饱一整天\n\n也不容易觉得累\n\n想看更多养身贝果口味\n\n或者了解怎么搭配\n\n直接发信息给我们\n\n了解您喜欢的口味和预算", "tags": "", "bait": false, "type": "Video", "likes": 2949, "comments": 4, "er": 1.93, "followers": 153203, "date": "2026-10-15", "url": "https://www.instagram.com/p/Deg4Oz1AfqC/", "video": true, "ratio": 0, "score": 1.93, "status": "未处理", "x": 0.8}, {"id": "De_l7dqkipr", "tracker": "GINZA 竞对", "competitor": "36degreebakehouse", "caption": "Okay, we’re pretty proud of this one. 🥹\n\nA little experimenting, a few adjustments,\nand a whole lot of taste-testing later…\nWe think we’ve got something good here.\nBut don’t just take our word for it. Try it\nand tell us what you think. 🫣\n\n📍TRX SEIBU KL\n📍Website link in bio\n📍Central Kicthen Taman Salak South\n📍Night Markets SS2 / Connaught /Setia Alam/ \nEco Santuary", "transcript": "", "brk": "Hook类型: 身份共鸣/悬念式开场\n结构: 研发历程展示 → 成果自信呈现 → 购买/打卡行动呼吁\n为什么火: 真实记录研发过程激发好奇，引发观众对限定新品的尝试欲\n改编角度: 聚焦槟城Ginza Pastry Cafe的新品「五红酸种养身贝果」，展示健康研发过程切入忙碌上班族早餐痛点。", "my": "很多人减肥失败\n不是不努力\n是每天早餐选错\n\n🥐 高糖加高油\n更容易饿\n🥯 简单配方\n更稳定\n\n👉 不是你吃太多\n是你吃错\n\n今天分享三个挑选早餐的小方法\n第一\n看配方\n选低糖低油低卡的养身贝果\n面团没蛋没奶\n成分更简单\n肚子不容易胀气\n\n第二\n看饱腹感\n上班族工作很忙\n早上没空准备早餐\n高饱腹感的贝果\n当早午餐很合适\n\n第三\n看口味\n有十一个口味可以选\nWild Blueberry\nPandan Coconut\nCinnamon Apple\nDark Chocolate\nCoffee Pecan\nOriginal\nWholemeal Walnut\nMatcha Adzuki Mochi\nSweet Potato Mochi\nBlack Sesame Mochi\n还有新口味\nSourdough 酸种养身贝果\n五红配方\n\n以前买早餐\n常常随便吃一个甜面包\n结果不到中午就饿\n现在家里收冷冻\n需要时洒水回烤\n方便又健康\n\n想试试看的话\n一盒六个三十六块马币\n您可以私信我们下单\n\n留言告诉我们\n您\n每天早餐都吃什么\nA\n甜面包\nB\n牛角包\nC\n贝果\nD\n不固定", "tags": "", "bait": false, "type": "Carousel", "likes": 355, "comments": 1, "er": 1.45, "followers": 24515, "date": "2026-10-27", "url": "https://www.instagram.com/p/De_l7dqkipr/", "video": false, "ratio": 0, "score": 1.46, "status": "未处理", "x": 1.4}, {"id": "DejCjivyMmu", "tracker": "GINZA 竞对", "competitor": "36degreebakehouse", "caption": "We‘ve been a little busy around here lately.\nNew flavours, a lot of experimenting, and well…\nsomething a little bigger in the making. 🛖🥯\n\nLet’s just say, it‘s not just about the bagels this time.\nWatch till the end. We’ve got something to tell you. 🤎\n\n📍TRX SEIBU KL\n📍Website link in bio\n📍Central Kicthen Taman Salak South\n📍Night Markets SS2 / Connaught /Setia Alam/ \nEco Santuary", "transcript": "Hello 我是秦鵝Hello 我是秘安我心平我多怕 開始現在是在介紹一個很屁的心平的研究就是把開冰箱看欸 有什麼東西是覺得適合可以再用的就是拿出來全部重新研究一次發現到最後我覺得比較合適的就是那個Coffee的Mashara B mochi還有那個Galip Primishish的秀版所以Colourmalize Apple的話那時候有Customer feedback這樣好了 可以穿上這個口味那我們覺得OK 那我們就做了那你們今天在出外心平 你們還有什麼新的計畫嗎用我們要開心一點啦對 不過我待會慢慢跟你們分享", "brk": "Hook类型: 悬念与幕后揭秘\n结构: 忙碌日常 → 新口味与研发过程 → 预告有大动作吸引看到最后\n为什么火: 用“幕后筹备+神秘大动作”勾起粉丝好奇心，增强品牌的期待感和粘性。\n改编角度: 拍槟城店师傅研发酸种贝果过程，强调五红等创新口味听取客户反馈，最后预告冷冻囤货优惠。", "my": "很多人减肥失败\n\n不是不努力\n\n是每天早餐选错\n\n🥐 高糖加高油\n\n更容易饿\n\n🥯 简单配方\n\n更稳定\n\n👉 不是你吃太多\n\n是你吃错\n\n最近很多人在问\n\n早餐到底怎么选\n\n才能吃得饱\n\n又不会给身体增加负担\n\n今天带大家看看\n\n我们每天在厨房里忙些什么\n\n其实我们最近一直在做一件事\n\n就是重新研究每一款贝果的配方\n\n从面团到内馅\n\n反复调整\n\n只为了让大家早上吃得更舒服\n\n1️⃣ 低糖低油低卡\n\n是我们一直坚持的标准\n\n不管是哪一个口味\n\n都希望减掉不必要的负担\n\n让您早上吃完\n\n一整天都觉得轻松\n\n2️⃣ 天然蔬菜水果粉\n\n我们用天然的粉质来调色和增加风味\n\n像 Wild Blueberry 还有 Cinnamon Apple\n\n都是用真实食材去做的\n\n每一口都能吃到自然的味道\n\n3️⃣ 高饱腹感\n\n上班族早上时间很赶\n\n常常没空吃早餐\n\n我们的养身贝果\n\n吃完之后肚子很扎实\n\n不容易一下子就觉得饿\n\n不管是 Matcha Adzuki Mochi\n\n还是黑芝麻口味\n\n都能陪您度过忙碌的早晨\n\n很多40岁左右的上班族\n\n每天工作非常忙碌\n\n常常没空准备早餐\n\n以前只能随便买个甜面包充饥\n\n结果没多久就饿了\n\n而且肚子还容易胀气\n\n后来换了我们的养身贝果\n\n收在冷冻里\n\n早上拿出来洒水回烤\n\n几分钟就能当早午餐\n\n不仅方便\n\n吃完肚子也很舒服\n\n一盒6个 RM36\n\n您可以从11个口味里面自己挑选\n\n喜欢什么就选什么\n\n今天就私信我们\n\n或者到主页看看有哪些口味适合您", "tags": "", "bait": false, "type": "Video", "likes": 335, "comments": 6, "er": 1.39, "followers": 24515, "date": "2026-10-16", "url": "https://www.instagram.com/p/DejCjivyMmu/", "video": true, "ratio": 0, "score": 1.44, "status": "未处理", "x": 1.3}, {"id": "Dfghe6IPUeR", "tracker": "GINZA 竞对", "competitor": "kiddo_bagel", "caption": "为什么我们这么快就开第二家分店？又为什么会选址在 Mount Austin 呢？🤫\n\n其实很简单，因为后台数据这边，我们有约30% 的JB顾客都来自 Mount Austin 这一区！为了让大家更方便买到，我们就直接选址在这区💛\n\n😂至于为什么动作这么快、甚至紧张到这个拜六就要开业？因为我们给自己定下了一个小目标：在今年年底之前，一定要把第二家分店顺利落地！ 💪\n\n希望能让更多人吃到我们家的Kiddo Bagel😋\n\n✨ 第二分店这个周六（试营业），你们会来找我们玩吗？🩷\nNo 1 , Jalan Austin Height 7/5, Taman Mount Austin, 81100 Johor Bahru, Johor\n\n#KiddoBagel #Bagel #贝果 #MountAustin", "transcript": "為什麼我們那麼快就開第二家粉店然後為什麼會在Mao Austin這一區呢因為我們後台私信這邊有38000的JB顧客啊都是來自Mao Austin這一區所以我們就直接選擇在這邊至於為什麼動作要這麼快然後也很緊張這個八六就要開了是因為我們有給自己設一個目標就是在今年年底之前把我們的第二家這個粉店一定要開軟通也希望可以讓更多人知道我們家KIDO北哥的背果所以我們第二站Mao Austin這家粉店這個走路就會是營業你會來嗎", "brk": "Hook类型: 痛点直击/区域共鸣\n结构: 抛出开店疑问 → 公布后台数据（30%顾客来自该区） → 顺势官宣新店与开业时间\n为什么火: 用真实后台数据做支撑，结合“回馈粉丝/方便购买”的利他动机，迅速拉近与本地顾客的距离。\n改编角度: 借槟城本地打卡热点，主打“上班族来不及准备早餐”的痛点，宣布养身贝果冷冻囤货方案。", "my": "很多人减肥失败，其实不是不努力。\n\n是每天早餐选错，高糖加高油更容易饿。\n\n其实不是你吃太多，是你吃错。\n\n很多人忙起来随便吃，结果肚子一直胀气。\n\n只要选对早餐，其实可以吃得健康又饱腹。\n\n第一点，选低糖低油低卡。\n\n这样吃起来没有负担，热量也比较低。\n\n每天早上吃一个，肚子不会觉得容易饿。\n\n第二点，看里面的配方。\n\n用天然蔬菜水果粉做的，吃起来比较安心。\n\n简单配方更稳定，肚子也不会那么胀气。\n\n第三点，记得买一盒来试看看。\n\n我们的养身贝果有一共有十一个口味，比如抹茶麻薯和黑芝麻麻薯。\n\n一盒六个三十六块钱，放冰箱冷冻，要吃的时候洒水回烤。\n\n以前上班很忙没空准备，早餐随便吃面包。\n\n现在放几个在冰箱，早晨回烤一下就很方便。\n\n留言告诉我们，您每天早餐都吃什么。", "tags": "KiddoBagel, Bagel, 贝果, MountAustin", "bait": false, "type": "Video", "likes": 137, "comments": 10, "er": 1.08, "followers": 13570, "date": "2026-11-09", "url": "https://www.instagram.com/p/Dfghe6IPUeR/", "video": true, "ratio": 0, "score": 1.23, "status": "未处理", "x": 1.1}, {"id": "DewioZyvT28", "tracker": "GINZA 竞对", "competitor": "kiddo_bagel", "caption": "从今年8-9月在 Skuda 皇后区开出第一家实体店 开始，一路走来真的谢谢大家的喜欢和支持！😭\n\n看到越来越多朋友为了我们的贝果特地跑来，我们团队在讨论后决定——今年年底前，我们要开第二家分店啦！✨\n但是... 新山真的太大了！\nMount Austin、Eco Botanic、新山、Bukit Indah... 每一区都有好多可爱的贝果胃 🥯\n\n你最希望 Kiddo Bagel 的第二家分店开在哪一个区？\n赶快在留言区大声告诉我们！👇💬\n呼声最高的那一区，说不定就是我们的下一站哦！🎉\n\n#KiddoBagel #bagel #Jb #贝果", "transcript": "我们KIDO BEGGER在8月9月时开了我们第一家门店就在JV 厨代皇后区然后经过我们团队的讨论我们希望可以在年底之前开我们的第二家分店然后JV 我们打开地图JV很大很大有Mao Estina 有Iko Bodani 有新山 有不给你打等等等很多区然后我们现在就是要选只选我们第二家分店 要开在哪一区你有什么想法可以在下面的评论告诉我们你想我们第二家的KIDO BEGGER开在哪一个区", "brk": "Hook类型: 悬念与用户共创型（“新店开在哪你说了算”）\n结构: 感谢支持（官宣开分店） → 痛点反问（新山太大选不出来） → 呼吁行动（留言决定下一站）\n为什么火: 利用“粉丝决定品牌走向”的参与感，通过征集选址自然引发大量评论互动。\n改编角度: 针对槟城上班族，拍一条“槟城这么大，第二家/下一站贝果快闪或分店想开在哪个区”的互动视频。", "my": "很多人减肥失败\n\n不是不努力\n\n是每天早餐选错\n\n🥐 高糖加高油\n🥐 吃了更容易饿\n🥐 肚子还常常胀气\n\n👉 不是你吃太多\n👉 是你真的吃错\n\n很多人以为\n想要健康吃早餐\n就要花时间去准备复杂的东西\n或者天天吃难以下咽的生冷食物\n\n其实真的不用那么麻烦\n早餐选对方向\n不但省时\n还能吃得满足又轻松\n\n第一步\n选择简单配方的养身贝果\n我们的贝果面团没蛋没奶\n吃起来天然又清爽\n肚子不会有负担\n\n第二步\n看成分\n低糖低油低卡\n再加上天然蔬菜水果粉做出来的颜色\n不仅好看\n饱腹感也很强\n上班族早晨来不及\n直接拿出来就能吃\n\n第三步\n买回去直接收在冷冻库\n要吃的时候洒水回烤\n口感外酥内软\n就像刚出炉一样\n有 Wild Blueberry\n还有 Pandan Coconut\n跟 Matcha Adzuki Mochi 贝果\n11个口味让您每天换着吃\n\n很多上班族跟妈妈\n以前为了准备早餐\n每天早上都手忙脚乱\n随便在路边买个甜面包或者牛角包\n结果不到中午肚子就饿了\n\n换了我们的养身贝果之后\n每天早上花几分钟回烤\n就能轻松搞定一顿营养早午餐\n不仅省时\n饱腹感还很好\n\n现在就点击主页链接\n或者私信我们\n了解更多养身贝果口味\n一盒6个只要RM36\n把健康美味的早餐带回家", "tags": "KiddoBagel, bagel, Jb, 贝果", "bait": true, "type": "Video", "likes": 71, "comments": 28, "er": 0.73, "followers": 13570, "date": "2026-10-21", "url": "https://www.instagram.com/p/DewioZyvT28/", "video": true, "ratio": 0, "score": 1.14, "status": "未处理", "x": 1.0}, {"id": "DfcLeAqShap", "tracker": "GINZA 竞对", "competitor": "36degreebakehouse", "caption": "A little peek at our new store, a busy opening day, familiar faces and lots of new friends!🤎\n\nThank you for all the love and support. See you at 36 Degree! 🥯✨\n\n📍TRX SEIBU KL\n📍Aeon Midtown Mall\n📍Website link in bio\n📍Central Kicthen Taman Salak South\n📍Night Markets SS2 / Connaught /Setia Alam/\nEco Santuary", "transcript": "Hello 大家第六集來啦老闆們最近真的太忙了所以今天就有小編我來匯報一下你們看這裝修就知道老闆們這次真的下重本了開幕當天也是忙到不行我們的夥伴們一大早就趕緊把Bagel擺好洛洛敘敘也來了好多朋友哦對新店還有新研發的甜品和三 week好啦今天小編的匯報就到這裡謝謝大家的支持我們新店見拜拜", "brk": "Hook类型: 身份共鸣\n结构: 展店Vlog → 忙碌开业现场 → 新品预告\n为什么火: 用真实热闹的开业场景建立品牌信任度，激发观众好奇心。\n改编角度: 槟城店实拍：展示40岁职场妈妈来扫货冷冻贝果的日常，主打低糖低油、回烤方便。", "my": "很多上班族每天早上\n根本没时间准备早餐\n\n很多人减肥失败\n不是不努力\n是每天早餐选错\n\n高糖加上高油\n其实更容易饿\n简单配方才会更稳定\n\n我们的养身贝果\n一共有十一个口味\n从 Wild Blueberry 到 Matcha Adzuki Mochi\n\n1 低糖低油低卡\n每天早上吃一个\n天然蔬菜水果粉做出来的\n不用担心给身体太大负担\n\n2 高饱腹感\n买回去收在冷冻库\n需要的时候洒水回烤\n上班前三分钟就能搞定\n\n3 酸种养身贝果新口味\n五红里面有红莲子和红豆\n还有红枣桂圆跟红枸杞\n吃起来口感丰富又扎实\n\n上班族工作真的很忙碌\n常常没空吃早餐\n也没时间准备给孩子们\n\n以前每天早上随便吃甜面包\n结果容易饿又觉得胀气\n现在放一盒在家里冷冻库\n早上起来回烤一个当早午餐\n肚子饱了上班也更有精神\n\n一盒六个 RM36\n您可以自己挑选喜欢的口味\n\n私信我们\n把喜欢的养身贝果口味带回家", "tags": "", "bait": false, "type": "Video", "likes": 253, "comments": 4, "er": 1.05, "followers": 24515, "date": "2026-11-07", "url": "https://www.instagram.com/p/DfcLeAqShap/", "video": true, "ratio": 0, "score": 1.08, "status": "未处理", "x": 1.0}, {"id": "Dfo1ki4Aq5l", "tracker": "GINZA 竞对", "competitor": "grumpybagels", "caption": "🎄 Are you ready for a GRUMPY CHRISTMAS? 🐻❤️\n\nThis Christmas, Grumpy Bear would love to welcome all of you to celebrate with us at BOTH outlets, each with its own vintage cottage Christmas theme! 🏡🪵\n\n📅 Save the dates: 18th November – 31st December 2026\n\nMore surprises are coming your way! We can’t wait to celebrate this GRUMPY CHRISTMAS with all of you!\n\nStay tuned to our IG & website (link in bio) for more updates! 🐻🎄❤️\n\n#GrumpyChristmas #GrumpyChristmas2026", "transcript": "You know sure and dancer and prancer and vixen, Comet and Cupid and Donner and Blitzen, But do you recall the most famous reindeer of all?", "brk": "Hook类型: 节日氛围/场景召唤\n结构: 节日主题展示 → 门店环境特写 → 预告活动期待\n为什么火: 强烈的圣诞复古木屋视觉氛围瞬间吸引眼球，唤起节日仪式感与打卡欲望。\n改编角度: 结合槟城店面或满月礼盒/贝果，推出“温馨养身圣诞/新年礼盒”，主打冷冻囤货与节日送礼。", "my": "很多人减肥失败\n不是不努力\n是每天早餐选错\n\n🥐 高糖加高油\n更容易饿\n简单配方\n更稳定\n\n👉 不是你吃太多\n是你吃错\n\n每天早上忙着出门\n来不及准备早餐\n随便在外面买个甜面包\n或者牛角包\n肚子很快又饿\n午餐不小心吃更多\n\n其实早上可以很简单\n把养身贝果收在冷冻\n早上起来洒水回烤\n马上就能吃\n\n1️⃣ 低糖低油低卡\n吃起来没有负担\n肚子也不会胀气\n\n2️⃣ 天然蔬菜水果粉\n11个口味可以选\nWild Blueberry\nMatcha Adzuki Mochi\n还有新口味\nSourdough 酸种养身贝果\n五红口味\n红莲子红豆红枣桂圆龙眼红佝几\n\n3️⃣ 高饱腹感\n上班族40岁左右\n工作忙碌时\n吃一个就能撑很久\n\n以前每天早上不知道吃什么\n肚子饿了就随便乱吃\n体重一直控制不好\n\n现在冰箱准备一盒\n需要时洒水回烤\n方便又健康\n\n想看更多口味\n或者直接带一盒6个 RM36\n私信我们\n了解今天有什么口味可以选", "tags": "GrumpyChristmas, GrumpyChristmas2026", "bait": false, "type": "Video", "likes": 1579, "comments": 22, "er": 1.05, "followers": 153203, "date": "2026-11-12", "url": "https://www.instagram.com/p/Dfo1ki4Aq5l/", "video": true, "ratio": 0, "score": 1.07, "status": "未处理", "x": 0.4}, {"id": "DfdxqZ6R8A3", "tracker": "GINZA 竞对", "competitor": "kiddo_bagel", "caption": "来啦来啦！我们的第二家分店正式来 Austin 啦！😋\n\n📍就在 Austin 南阳街（和 Jugos 同一间哦！）\n🗓️ 11月14日 开始试营业！\n喜欢吃贝果的朋友们，快约上你的搭子，我们到时见啦～❤️\n\n#KiddoBagel #Bagel #贝果 #Austin", "transcript": "", "brk": "Hook类型: 痛点直击\n结构: 宣布新店开业 → 给出具体地址与日期 → 呼叫搭子打卡\n为什么火: 借势新店开业和地理位置吸引周边精准客群，引发本地吃货的行动转化。\n改编角度: 针对槟城上班族，拍一条“工作日没空准备早餐？Ginza Pastry Cafe新店/冷冻贝果囤货指南，洒水回烤3分钟搞定”的痛点视频。", "my": "很多人减肥失败\n不是不努力\n\n是每天早餐选错\n\n🥐 高糖加高油\n更容易饿\n\n🥯 简单配方\n更稳定\n\n👉 不是你吃太多\n是你吃错\n\n我们的养身贝果\n一共有十一个口味\n\n第一\n低糖低油低卡\n\n第二\n天然蔬菜水果粉\n\n第三\n高饱腹感\n\n买回去收冷冻\n需要时洒水回烤\n\n上班族工作很忙\n有时没空吃早餐\n也没有空准备早餐给孩子们\n\n看到我们有低糖低油低卡的贝果\n就买来收冷冻\n需要时洒水回烤当早午餐\n因为高饱腹感又方便\n\n我们的贝果是酸种\n用天然蔬菜粉做的\n不会像其他人卖的口感太硬\n吃了比较健康\n肚子也不会那么胀气\n\n以前每天早上不知道吃什么\n随便买个甜面包\n吃完很快又饿\n\n现在冰箱放一盒养身贝果\n一盒六个三十六块钱\n早上洒水回烤一下\n方便又有饱腹感\n\n给您看看我们的产品照片\n留言告诉我们\n您每天早餐都吃什么", "tags": "KiddoBagel, Bagel, 贝果, Austin", "bait": false, "type": "Video", "likes": 107, "comments": 6, "er": 0.83, "followers": 13570, "date": "2026-11-08", "url": "https://www.instagram.com/p/DfdxqZ6R8A3/", "video": true, "ratio": 0, "score": 0.92, "status": "未处理", "x": 0.8}, {"id": "DfEvhXZReYJ", "tracker": "GINZA 竞对", "competitor": "36degreebakehouse", "caption": "Okay, time for a little sneak peek! 👀\n\nFrom the coffee counter to cosy little corners,\nand even a spot for some 36 Degree goodies, \nwe’ve been planning how everything will\ncome together. 🤎\n\nIt’s still a work in progress, but we can’t wait\nto show you the real thing!🤩\n\n📍TRX SEIBU KL\n📍Website link in bio\n📍Central Kicthen Taman Salak South\n📍Night Markets SS2 / Connaught /Setia Alam/ \nEco Santuary", "transcript": "這邊是我們的烤燉區還有所有的麵包 咖啡都會在這裡這邊是我們的餐廳這邊的位置有限我們其他這邊的位置也是全部可以做的而且有餐廳這邊是我們的美食餐廳我們會有賣一些混合物不同的衣服 咖啡豆然後這邊是餐廳會有餐廳還會這邊也會展示一點稍微多", "brk": "Hook类型: 悬念 / 探秘前瞻\n结构: 空间装修剧透 → 功能分区介绍 → 期待成品上线\n为什么火: 满足了粉丝对新店开业的好奇心，通过沉浸式实景剧透建立期待感。\n改编角度: 拍摄槟城店面或厨房备货实景，展示酸种贝果制作与冷冻囤货区，直击上班族快速早餐痛点。", "my": "很多人减肥失败\n不是不努力\n是每天早餐选错\n\n🥐 高糖 + 高油 → 更容易饿\n🥯 简单配方 → 更稳定\n\n👉 不是你吃太多，是你吃错\n\n早上起来\n常常没空准备早餐\n随便吃个甜面包\n结果不到中午肚子就饿了\n又要找东西吃\n\n其实每天早餐选错\n不是因为你吃太多\n是你的早餐选错了\n换成低糖低油低卡的养身贝果\n肚子不容易饿\n也不会那么胀气\n\n我们的养身贝果共有11个口味\n天然蔬菜水果粉做的\n贝果面团没蛋没奶\n咖啡口味和Pandan coconut口味就有butter和奶的成分\n其他口味都适合\n\n1️⃣ 低糖低油低卡\n2️⃣ 天然蔬菜水果粉\n3️⃣ 高饱腹感\n4️⃣ 新口味 Sourdough 酸种养身贝果\n有红莲子红豆红枣桂圆龙眼红佝几的五红口味\n\n很多上班族40岁左右\n工作忙碌\n没空准备早餐给孩子们\n买来收冷冻\n需要时洒水回烤\n当早午餐\n高饱腹感又方便\n\n以前常常没空吃早餐\n早上随便买甜面包\n吃完容易饿又容易胀气\n换成我们的养身贝果\n放冰箱冷冻\n需要时洒水回烤\n简单又方便\n\n一盒6个 RM36\n您可以自己选口味\n\n留言告诉我们👇\n您，每天早餐都吃什么？\nA. 甜面包 Sweet Bun\nB. 牛角包 Croissant 🥐\nC. 贝果 Bagel 🥯\nD. 不固定 Depends", "tags": "", "bait": false, "type": "Video", "likes": 200, "comments": 6, "er": 0.84, "followers": 24515, "date": "2026-10-29", "url": "https://www.instagram.com/p/DfEvhXZReYJ/", "video": true, "ratio": 0, "score": 0.89, "status": "未处理", "x": 0.8}, {"id": "DfSD-zHy7Wd", "tracker": "GINZA 竞对", "competitor": "36degreebakehouse", "caption": "We’re almost there!\nA few little bumps along the way,\nbut our new space is finally coming together!\n\nFrom our early pop-up days to where\nwe are today, we couldn’t have made it\nthis far without you guys.\n\nThank you for growing with us and\nbeing part of our journey. 🥹\nAnd now, it’s time to welcome you\nto our new home!\n\nTo celebrate our soft launch, we’re giving you 36% OFF all bread and coffee! 🎉\n📅 5–8 November 2026\n📍 Aeon Midtown Mall\nCome by, grab your favourites, and say hi!\nNew space, familiar faces. See you around! 🤎", "transcript": "Hello 我是秦鵝Hello 我是秦鵝整體中間是有遇到一些小差距但是整體的進度都還是滿意的覺得要謝謝一級來支持我們的顧客從我們百大音樂祝到十幾謝謝你們一直以來的支持然後我們在Software的期間5號到8號所有的麵包和咖啡都會有36%的over還有", "brk": "Hook类型: 情感共鸣/里程碑分享\n结构: 装修进展回顾 → 感谢一路陪伴 → 宣布新店开业与限时优惠\n为什么火: 真诚的创业故事拉近与粉丝距离，大额折扣有效驱动到店转化\n改编角度: 槟城上班族没空准备早餐？用「酸种低糖贝果囤货指南」结合限时优惠，主打冷冻随拿随烤的便捷。", "my": "很多人减肥失败，不是因为不努力，是因为每天早餐选错。\n\n🥐 每天早上吃高糖加高油，身体更容易饿。\n🥯 换成简单配方，状态更稳定。\n\n👉 不是你吃太多，是你吃错。\n\n很多上班族每天早上赶时间，常常没空吃早餐。\n就算有空，也不知道给家人准备什么。\n结果随便买个甜面包，早上没精神，肚子也更容易饿。\n\n其实只要选对这三个方法。\n\n第一，早餐换成我们的养身贝果。\n贝果面团没蛋没奶，吃起来没有负担。\n不管是 Wild Blueberry 还是 Black Sesame Mochi，都可以当成日常早餐。\n一盒 6 个只要 RM36，冷冻起来很方便。\n\n第二，需要时洒水回烤。\n早上起来不用花时间准备。\n直接洒水回烤，口感马上变得外酥内软。\n高饱腹感让您整个早上都有精神。\n\n第三，挑选天然蔬菜水果粉做的口味。\n我们有 11 个口味可以让您自己选。\n红豆抹茶口味还带点红豆麻薯，口感很好。\n而且是用天然蔬菜水果粉做的，吃起来比较安心。\n\n以前每天早上都在烦恼要吃什么，肚子也容易胀气。\n换成养身贝果之后，不仅方便准备，饱腹感也很够。\n\n留言告诉我们，您每天早餐都吃什么？\nA. 甜面包 Sweet Bun\nB. 牛角包 Croissant \nC. 贝果 Bagel \nD. 不固定 Depends", "tags": "", "bait": false, "type": "Video", "likes": 178, "comments": 4, "er": 0.74, "followers": 24515, "date": "2026-11-03", "url": "https://www.instagram.com/p/DfSD-zHy7Wd/", "video": true, "ratio": 0, "score": 0.78, "status": "未处理", "x": 0.7}, {"id": "DfCWBD9PqDe", "tracker": "GINZA 竞对", "competitor": "kiddo_bagel", "caption": "我来我来～老板我最厉害了😂 00后员工最大\n\n#KiddoBagel #Bagel #贝果", "transcript": "有 我都跟你講 不要這樣隨便欸我嗎 好不好不要這樣子我錯我錯你看我都跟你講這個喔 要這樣頂在一起的不要這樣我頂我頂 我最厲害就是頂東西很多啦我這樣這樣我都跟你講了 這個要搞出來我還沒拍喂喂喂喂喂喂喂喂喂喂喂", "brk": "Hook类型: 悬念/趣味反转\n结构: 员工搞笑日常 → 抛出产品特写 → 引导互动\n为什么火: 用00后整顿职场的梗制造幽默感，吸引眼球同时自然带出产品。\n改编角度: 拍摄槟城店00后员工用搞笑口吻展示酸种低油低卡贝果，强调回烤依然爆满内馅。", "my": "很多上班族减肥失败\n\n不是不努力\n\n是每天早餐选错\n\n🥐 高糖加高油\n更容易饿\n\n简单配方\n更稳定\n\n👉 不是你吃太多\n是你吃错\n\n每天早上\n肚子常常觉得胀气\n\n看着桌上的甜面包和牛角包\n胃里很不舒服\n\n以为早餐只能随便吃点\n或者不吃\n\n其实不需要这样\n\n换成养身贝果\n\n贝果面团没蛋没奶\n咖啡口味和\nPandan coconut 口味\n就有 butter 和奶的成分\n其他口味都适合\n\n一共有十一个口味\n\n🫐 Wild Blueberry\n☘️ Pandan Coconut\n🍎 Cinnamon Apple\n🍫 Dark Chocolate\n☕️ Coffee Pecan\n🥯 Original\n🌾 Wholemeal Walnut\n🫘 Matcha Adzuki Mochi\n🍠 Sweet Potato Mochi\n🖤 Black Sesame Mochi\n\n还有新口味\nSourdough 酸种养身贝果\n五红\n红莲子\n红豆\n红枣\n桂圆龙眼\n红佝几\n\n有四个主要卖点\n\n第一\n低糖低油低卡\n\n第二\n天然蔬菜水果粉\n\n第三\n高饱腹感\n\n第四\n新口味酸种养身贝果\n\n买回去收冷冻\n需要时洒水回烤\n当早午餐\n\n高饱腹感又方便\n\n以前\n上班族工作忙碌\n没空吃早餐\n午餐也没空准备\n也不知道该吃什么\n\n现在\n买来收冷冻\n需要时洒水回烤\n当早午餐\n高饱腹感又方便\n\n一盒六个 RM三十六\n\n留言告诉我们\n您\n每天早餐都吃什么\n\nA\n甜面包 Sweet Bun\n\nB\n牛角包 Croissant\n\nC\n贝果 Bagel\n\nD\n不固定 Depends", "tags": "KiddoBagel, Bagel, 贝果", "bait": false, "type": "Video", "likes": 89, "comments": 3, "er": 0.68, "followers": 13570, "date": "2026-10-28", "url": "https://www.instagram.com/p/DfCWBD9PqDe/", "video": true, "ratio": 0, "score": 0.72, "status": "未处理", "x": 0.6}, {"id": "DfE8Bbvgy6_", "tracker": "GINZA 竞对", "competitor": "grumpybagels", "caption": "POV: You asked for French Toast, so we thought, why not make it a bagel instead?🥯\n\nSometimes, we like giving familiar breakfast classics a little twist. Our Grandma French Bagel is our take on the good old French Toast, but with bagels instead!\n\nA little buttery, a little sweet and served on a plate for those mornings when you feel like slowing down and enjoying something comforting.🐻", "transcript": "I'm flying high, but I've got a feeling I'm falling, falling for nobody else but you. You caught my eye and I've got a feeling I'm falling. Show me the ring and I'll jump right through. I used to have a single weekend to mingle alone now, now I'm a tingle.", "brk": "Hook类型: 身份共鸣与创意混搭POV\n结构: 经典早餐混搭概念提出 → 诱人特写展示 → 舒适氛围感收尾\n为什么火: 用经典的法式吐司创意结合贝果，POV视角直击早餐爱好者的好奇心，画面治愈。\n改编角度: 针对槟城40岁忙碌上班族，拍「把传统养身贝果做成周末懒人早午餐」，突出酸种低卡、回烤像刚出炉一样治愈。", "my": "很多人减肥失败\n\n不是不努力\n\n是每天早餐选错\n\n🥐 高糖加高油\n更容易饿\n\n🥯 简单配方\n更稳定\n\n不是你吃太多\n是你吃错\n\n早上起来\n常常不知道吃什么\n\n上班族工作忙碌\n没空准备早餐给孩子们\n\n很多人以为\n要花很多时间准备早餐\n\n其实不是\n\n只要选对养身贝果\n\n第一个方法\n买一盒 Wild Blueberry 蓝莓口味\n低糖低油低卡\n天然蔬菜水果粉\n高饱腹感\n一盒六个 RM36\n放在家里冷冻\n需要时洒水回烤\n当做早午餐\n方便又饱腹\n\n第二个方法\n选 Matcha Adzuki Mochi 抹茶红豆麻薯口味\n我们的 best seller\n口感软糯\n配上一杯咖啡\n肚子也不会那么胀气\n\n第三个方法\n试试新口味 Sourdough 酸种养身贝果\n五红口味里有红莲子红豆红枣桂圆龙眼红佝几\n酸种发酵\n口感好\n吃起来更无负担\n\n以前早餐随便吃甜面包和牛角包\n常常觉得肚子饿\n又容易胀气\n\n用对方法以后\n收冷冻随时回烤\n省时又健康\n\n留言告诉我们👇\n您，每天早餐都吃什么？\nA. 甜面包 Sweet Bun\nB. 牛角包 Croissant 🥐\nC. 贝果 Bagel 🥯\nD. 不固定 Depends", "tags": "", "bait": false, "type": "Video", "likes": 945, "comments": 15, "er": 0.63, "followers": 153203, "date": "2026-10-29", "url": "https://www.instagram.com/p/DfE8Bbvgy6_/", "video": true, "ratio": 0, "score": 0.65, "status": "未处理", "x": 0.3}, {"id": "DgsCTQGyYS2", "tracker": "GINZA 竞对", "competitor": "36degreebakehouse", "caption": "Plot twist: We’ve been at TRX all along. 👀\n\nIf you’ve ever walked past our store and thought,\n“Wait, there’s a bagel shop here?!”\nthis one’s for you.🎅🏻\n\nThis Christmas, we’re making ourselves a\nlittle harder to miss. Find us outside SEIBU with\nyour favourite bagels, festive specials and\na little extra Christmas cheer. 🎄🙈\n\nConsider this our little way of saying hello (again)!\n\n📅 8–25 December\n🕙 10AM–10PM\n📍 Concourse Level, SEIBU Food hall, The Exchange TRX\n\nCome find us. No more hide-and-seek! 🥯", "transcript": "Hello 我是秦鵝Hello 我是明娅8號到25號我們會在西部門口有一個聖誕PO-UP至於很多人有可能就會好奇了而為什麼我們在TIX進入一間店你們還會選擇擺個PO-UP因為很時常會有人不知道我們的店在TIX的哪裡或者是他們來到那個店的前面才會欸?原來這邊有一間卑寡所以我們希望透過這次的活動讓更多人知道其實我們的店在哪裡當然聖誕系列的PO-UP也肯定是要燒不了聖誕系列的產品啊所以我希望到時大家可以來看看我們的音樂時間是10點到10點跟大家不見不散", "brk": "Hook类型: 痛点直击（“藏得太深，顾客找不到”的幽默反讽）\n结构: 坦白店面位置尴尬 → 解释摆Pop-up原因 → 预告节日限定与营业时间\n为什么火: 用自嘲和真实痛点拉近距离，借节日快闪给老客惊喜、新客认知\n改编角度: 槟城上班族常忙到没空找店，拍Reel直面痛点：“槟城人，别再私信问我店在哪里了！直接把养身贝果送到你面前，11种口味任选！”", "my": "很多人减肥失败\n\n不是不努力\n\n是每天早餐选错\n\n🥐 高糖加高油\n更容易饿\n\n🥯 简单配方\n更稳定\n\n👉 不是你吃太多\n是你吃错\n\n很多人来到槟城\n走过我们门前\n才会突然发现\n原来这里有一间养身贝果\n\n所以我们希望\n透过这次的活动\n让更多人知道\n其实我们的店在哪里\n\n当然\n各种养身贝果\n也肯定少不了\n\n1️⃣ 低糖低油低卡\n每天吃\n身体也没负担\n\n2️⃣ 天然蔬菜水果粉\n不只好吃\n颜色也来自大自然\n\n3️⃣ 高饱腹感\n上班族早上吃一个\n肚子就很满足\n\n4️⃣ 新口味酸种养身贝果\n五红配料\n红莲子\n红佝几\n红豆\n红枣\n桂圆\n吃起来更温润\n\n上班族40岁左右\n工作常常很忙碌\n有时没空吃早餐\n午餐也没时间准备\n\n买一盒放家里冷冻\n需要时洒水回烤\n马上就能吃\n\n以前常常赶时间\n早餐随便吃甜面包\n结果肚子更容易饿\n精神也变差\n\n现在每天早上\n花一点时间回烤养身贝果\n简单又方便\n肚子也不会胀气\n\n一盒6个 RM36\n口味可以自己选\n\n想看更多口味照片\n私信我们\n或者直接看主页连结了解详情", "tags": "", "bait": false, "type": "Video", "likes": 125, "comments": 0, "er": 0.51, "followers": 24515, "date": "2026-12-08", "url": "https://www.instagram.com/p/DgsCTQGyYS2/", "video": true, "ratio": 0, "score": 0.51, "status": "未处理", "x": 0.5}]</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const SUPA = 'https://zsknivsqkbffornlhkfc.supabase.co';
+const ANON = 'sb_publishable_VEhlbsAnoIrplp1_FqUZlQ_tgptM8ON';
+const STATUSES = ["未处理", "拍摄中", "已处理", "跳过"];
+document.getElementById('updated').textContent = '更新于 2026-12-11 11:51 (GMT+8)';
+const PAGE = 48;
+let shown = PAGE;
+let videoOnly = false;
+let curTab = '全部';
+
+const $ = id => document.getElementById(id);
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : String(n);
+const getKey = () => ANON;  // anon key is baked in — safe, can only change status
+const I = n => '<svg class="ic"><use href="#i-' + n + '"/></svg>';
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const byRec = {}; DATA.forEach(d => byRec[d.id] = d);
+const TRENDS = [];
+DATA.forEach(d => {
+  d.days = d.date ? Math.max(0, Math.floor((Date.now() - new Date(d.date + 'T00:00:00')) / 864e5)) : null;
+  d.horse = d.followers > 0 && d.followers < 50000 && ((d.x || 0) >= 2 || d.score >= 10);
+});
+const PRESETS = [
+  { k: 'px', icon: 'trend', label: '真爆款 ×2+', f: d => (d.x || 0) >= 2 },
+  { k: 'pn', icon: 'star', label: '近7天', f: d => d.days !== null && d.days <= 7 },
+  { k: 'ph', icon: 'zap', label: '黑马', f: d => d.horse },
+  { k: 'pb', icon: 'magnet', label: '引流帖', f: d => d.bait },
+];
+const presetOn = {};
+
+function toast(msg, ok) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  t.style.borderColor = ok ? 'var(--green)' : 'var(--red)';
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// filters
+const comps = [...new Set(DATA.map(d => d.competitor))].sort();
+comps.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = '@'+c; $('fComp').appendChild(o); });
+[...new Set(DATA.map(d => d.tracker))].forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; $('fTracker').appendChild(o); });
+
+function matchQ(d) {
+  const q = ($('fSearch').value || '').trim().toLowerCase();
+  return !q || (d.caption + ' ' + (d.tags || '') + ' ' + (d.transcript || '') + ' ' + (d.brk || '') + ' ' + d.competitor).toLowerCase().includes(q);
+}
+
+function basePool() {
+  const t = $('fTracker').value, c = $('fComp').value;
+  return DATA.filter(d => (!t || d.tracker === t) && (!c || d.competitor === c) && (!videoOnly || d.video)
+    && matchQ(d) && PRESETS.every(p => !presetOn[p.k] || p.f(d)));
+}
+
+function filtered() {
+  const s = $('fSort').value;
+  let arr = basePool().filter(d => curTab === '全部' || d.status === curTab);
+  const key = { score:'score', er:'er', comments:'comments', likes:'likes', x:'x' }[s];
+  if (s === 'date') arr.sort((a,b) => (b.date||'').localeCompare(a.date||''));
+  else arr.sort((a,b) => (b[key]||0) - (a[key]||0));
+  return arr;
+}
+
+let dragRec = null;
+
+function renderTabs() {
+  const pool = basePool();
+  const counts = { '全部': pool.length };
+  STATUSES.forEach(s => counts[s] = pool.filter(d => d.status === s).length);
+  $('tabs').innerHTML = '';
+  ['全部', ...STATUSES].forEach(name => {
+    const el = document.createElement('div');
+    el.className = 'tab' + (curTab === name ? ' on' : '') + (name !== '全部' ? ' droppable' : '');
+    el.innerHTML = esc(name) + ' <span class="cnt">' + counts[name] + '</span>';
+    el.onclick = () => { curTab = name; shown = PAGE; render(); };
+    if (name !== '全部') {
+      el.ondragover = e => { if (dragRec) { e.preventDefault(); el.classList.add('over'); } };
+      el.ondragleave = () => el.classList.remove('over');
+      el.ondrop = e => {
+        e.preventDefault(); el.classList.remove('over');
+        const d = byRec[dragRec]; dragRec = null;
+        if (d && d.status !== name) setStatus(d, name);
+      };
+    }
+    $('tabs').appendChild(el);
+  });
+}
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target, pid = el.dataset.pid;
+      if (!el.querySelector('iframe')) {
+        const f = document.createElement('iframe');
+        f.src = 'https://www.instagram.com/p/' + pid + '/embed/';
+        f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media';
+        el.appendChild(f);
+      }
+      io.unobserve(el);
+    }
+  });
+}, { rootMargin: '400px' });
+
+async function setStatus(d, val) {
+  try {
+    const r = await fetch(SUPA + '/rest/v1/posts?post_id=eq.' + encodeURIComponent(d.id), {
+      method: 'PATCH',
+      headers: { 'apikey': ANON, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ status: val })
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    d.status = val;
+    cacheStatus(d.id, val);
+    toast('✓ @' + d.competitor + ' 已移到「' + val + '」', true);
+  } catch (e) {
+    toast('更新失败: ' + e.message + (String(e.message).includes('401') || String(e.message).includes('403') ? ' — 密钥无效?' : ''), false);
+  }
+  render();
+}
+
+function card(d, idx) {
+  const el = document.createElement('div');
+  el.className = 'card' + ((d.x || 0) >= 2 ? ' outlier' : '');
+  el.style.animationDelay = Math.min(idx % PAGE, 14) * 30 + 'ms';
+  el.draggable = true;
+  el.ondragstart = e => {
+    dragRec = d.id;
+    e.dataTransfer.effectAllowed = 'move';
+    el.classList.add('lifting');
+    document.body.classList.add('dragging');
+  };
+  el.ondragend = () => {
+    el.classList.remove('lifting');
+    document.body.classList.remove('dragging');
+    dragRec = null;
+  };
+  const typeIcon = d.video ? 'video' : (d.type === 'Carousel' ? 'layers' : 'image');
+  const days = d.days, horse = d.horse;
+  const ago = days === null ? '' : (days === 0 ? '今天' : days + '天前');
+  const lines = (d.caption || '').split('\n').map(l => l.trim()).filter(Boolean);
+  const hook = lines[0] || '';
+  const tr = (d.transcript && d.transcript !== '(转录失败)' && d.transcript !== '(无口播内容)') ? d.transcript : '';
+  el.innerHTML = `
+    <div class="embed" data-pid="${d.id}"><div class="ph"><svg class="ic"><use href="#i-${typeIcon}"/></svg></div></div>
+    <div class="meta">
+      <div class="row1">
+        <span class="handle" title="拖到上方 tab 即可归类">${I('grip')}</span>
+        <a class="who" href="https://www.instagram.com/${d.competitor}/" target="_blank">@${d.competitor}</a>
+        <span class="badge">${d.type || '-'}</span>
+        ${days !== null && days <= 7 ? '<span class="badge bnew">' + I('star') + '新帖</span>' : ''}
+        ${horse ? '<span class="badge bhorse">' + I('zap') + '黑马</span>' : ''}
+        ${d.bait ? '<span class="badge bbait" title="「留言XX」引流打法 — 评论被引流放大,漏斗设计值得学">' + I('magnet') + '引流</span>' : ''}
+        <span class="date" title="${d.date || ''}">${ago}</span>
+      </div>
+      <div class="nums">
+        <span class="num hot" title="Viral Score">${I('flame')}<b>${d.score}</b></span>
+        ${(d.x || 0) >= 2 ? '<span class="num x" title="是自家平均热度的多少倍">' + I('trend') + '<b>×' + d.x + '</b></span>' : ''}
+        <span class="num er" title="Engagement Rate">${I('pct')}<b>${d.er}%</b></span>
+        <span class="num" title="Likes">${I('heart')}<b>${d.likes > 0 ? fmt(d.likes) : '隐藏'}</b></span>
+        <span class="num" title="Comments">${I('msg')}<b>${fmt(d.comments)}</b></span>
+        <span class="num" title="Followers">${I('users')}<b>${fmt(d.followers)}</b></span>
+      </div>
+      <div class="cap" onclick="this.classList.toggle('open')"></div>
+      ${d.brk ? '<div class="ai" onclick="this.classList.toggle(&quot;open&quot;)"></div>' : ''}
+      ${d.my ? '<div class="mine" onclick="this.classList.toggle(&quot;open&quot;)"></div>' : ''}
+      <div class="srow"><label>状态</label><select class="status btn s${d.status}"></select>
+        <button class="abtn copy" title="复制完整文案">${I('copy')}文案</button>
+        ${tr ? '<button class="abtn mic" title="复制视频口播逐字稿">' + I('mic') + '口播</button>' : ''}
+        ${d.my ? '<button class="abtn minec" title="复制我的改写口播稿(可直接拍)">' + I('mic') + '我的稿</button>' : ''}
+        <button class="abtn brief" title="复制拍摄 Brief(数据+Hook+AI拆解+我的稿+口播稿+文案)">${I('clip')}Brief</button>
+        <a class="abtn" href="${d.url}" target="_blank" title="打开 Instagram 原帖">${I('ext')}</a></div>
+    </div>`;
+  const capEl = el.querySelector('.cap');
+  const restTxt = lines.slice(1).join('\n');
+  capEl.innerHTML = hook ? '<b>' + esc(hook) + '</b>' + (restTxt ? '<br>' + esc(restTxt).replace(/\n/g, '<br>') : '') : '';
+  const aiEl = el.querySelector('.ai');
+  if (aiEl) aiEl.innerHTML = '<b>💡 AI 拆解</b><br>' + esc(d.brk).split(String.fromCharCode(10)).join('<br>');
+  const myEl = el.querySelector('.mine');
+  if (myEl) myEl.innerHTML = '<b>🎬 我的版本(可直接拍)</b><br>' + esc(d.my).split(String.fromCharCode(10)).join('<br>');
+  const sel = el.querySelector('.status');
+  STATUSES.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o); });
+  sel.value = d.status;
+  sel.onchange = () => setStatus(d, sel.value);
+  el.querySelector('.copy').onclick = () =>
+    navigator.clipboard.writeText(d.caption || '').then(() => toast('✓ 文案已复制', true));
+  const micBtn = el.querySelector('.mic');
+  if (micBtn) micBtn.onclick = () =>
+    navigator.clipboard.writeText(tr).then(() => toast('✓ 口播稿已复制', true));
+  const mineBtn = el.querySelector('.minec');
+  if (mineBtn) mineBtn.onclick = () =>
+    navigator.clipboard.writeText(d.my).then(() => toast('✓ 我的改写稿已复制', true));
+  el.querySelector('.brief').onclick = () => {
+    const NL = String.fromCharCode(10);
+    const parts = ['🎬 爆款参考 @' + d.competitor + ((d.x || 0) >= 2 ? '(自家平均 ×' + d.x + ')' : ''),
+      '📊 🔥' + d.score + ' | ER ' + d.er + '% | ❤️ ' + (d.likes > 0 ? fmt(d.likes) : '隐藏') +
+      ' | 💬 ' + fmt(d.comments) + ' | 👥 ' + fmt(d.followers) + (ago ? ' | ' + ago : ''),
+      '🔗 ' + d.url, '✍️ Hook: ' + hook];
+    if (d.brk) parts.push('——— AI 拆解 ———', d.brk);
+    if (d.my) parts.push('——— 我的版本(可直接拍)———', d.my);
+    if (tr) parts.push('——— 竞对原口播稿 ———', tr);
+    parts.push('——— 完整文案 ———', d.caption || '');
+    navigator.clipboard.writeText(parts.join(NL)).then(() => toast('✓ Brief 已复制,可直接发给拍摄/剪辑', true));
+  };
+  io.observe(el.querySelector('.embed'));
+  return el;
+}
+
+function render() {
+  renderTabs();
+  const arr = filtered();
+  const grid = $('grid'); grid.innerHTML = '';
+  arr.slice(0, shown).forEach((d, i) => grid.appendChild(card(d, i)));
+  $('empty').style.display = arr.length ? 'none' : '';
+  $('moreWrap').style.display = arr.length > shown ? '' : 'none';
+}
+
+
+function applyStatusCache() {
+  try {
+    const c = JSON.parse(localStorage.getItem('st_cache') || '{}');
+    Object.keys(c).forEach(rid => { const d = byRec[rid]; if (d) d.status = c[rid]; });
+  } catch (e) {}
+}
+
+function cacheStatus(rid, val) {
+  try {
+    const c = JSON.parse(localStorage.getItem('st_cache') || '{}');
+    c[rid] = val; localStorage.setItem('st_cache', JSON.stringify(c));
+  } catch (e) {}
+}
+
+// live status refresh (so weekly-baked page shows current statuses)
+async function refreshStatuses() {
+  applyStatusCache(); render();  // last-known statuses first
+  if (Date.now() - (+localStorage.getItem('st_ts') || 0) < 600000) return;  // 10-min throttle
+  localStorage.setItem('st_ts', String(Date.now()));
+  const fresh = {};
+  try {
+    const r = await fetch(SUPA + '/rest/v1/posts?select=post_id,status', { headers: { 'apikey': ANON } });
+    if (!r.ok) return;
+    (await r.json()).forEach(row => {
+      const d = byRec[row.post_id];
+      if (d) d.status = row.status || '未处理';
+      if (row.status && row.status !== '未处理') fresh[row.post_id] = row.status;
+    });
+    localStorage.setItem('st_cache', JSON.stringify(fresh));
+    render();
+  } catch (e) {}
+}
+
+['fTracker','fComp','fSort'].forEach(id => $(id).onchange = () => { shown = PAGE; render(); });
+$('fSearch').oninput = () => { shown = PAGE; render(); };
+$('fVideo').onclick = () => { videoOnly = !videoOnly; $('fVideo').classList.toggle('on', videoOnly); shown = PAGE; render(); };
+$('moreBtn').onclick = () => { shown += PAGE; render(); };
+
+// preset quick filters
+$('presets').innerHTML = '<span class="lbl">快筛</span>';
+PRESETS.forEach(p => {
+  const c = document.createElement('span'); c.className = 'chip2';
+  c.innerHTML = I(p.icon) + esc(p.label);
+  c.onclick = () => { presetOn[p.k] = !presetOn[p.k]; c.classList.toggle('on', presetOn[p.k]); shown = PAGE; render(); };
+  $('presets').appendChild(c);
+});
+
+// trending hashtags among outlier posts
+if (TRENDS.length) {
+  $('trends').innerHTML = '<span class="lbl">爆款热词</span>';
+  TRENDS.forEach(([tag, n]) => {
+    const c = document.createElement('span'); c.className = 'chip2';
+    c.textContent = '#' + tag + ' ' + n;
+    c.onclick = () => { $('fSearch').value = $('fSearch').value === tag ? '' : tag; shown = PAGE; render(); };
+    $('trends').appendChild(c);
+  });
+} else { $('trends').style.display = 'none'; }
+
+render();
+refreshStatuses();
+</script>
+<script>
+(function () {
+  var bs = document.querySelectorAll('.theme button');
+  function mark() { bs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-t') === vrTheme.get())); }); }
+  bs.forEach(function (b) { b.addEventListener('click', function () { vrTheme.set(b.getAttribute('data-t')); }); });
+  document.addEventListener('themechange', mark);
+  mark();
+})();
+</script>
+</body>
+</html>
